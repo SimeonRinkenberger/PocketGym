@@ -2,18 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kX7Z/zkNTPOGNRluCCeqybd7+dsK2ZCA0G22XOdTCLA='; style-src 'sha256-COqnOXrY+Qk0VVG8OgZjTg/JQvmL9N59B+JqaxbPoPg='; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MK1Gjo2J37Sz1fCMztJJX6iQ19Z7XYdHepVQ8VYDBSk='; style-src 'sha256-K8t+9ih3+Y9yEXVdzCeuHeDS27mgEKtNq7UdEaaKQjQ='; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101214" media="(prefers-color-scheme: dark)">
-<meta name="description" content="PocketGym (formerly Spotter) turns a saved workout video into a workout you can follow. It is an iPhone and Android app, coming soon to the App Store and Google Play.">
+<meta name="description" content="PocketGym turns a saved workout video into a workout you can follow. On the App Store for iPhone and on Google Play for Android.">
 <title>PocketGym</title>
 <link rel="icon" href="icon.png">
 <!--
   What https://simeonrinkenberger.github.io/PocketGym/ shows now that the web app is
-  retired. Native is the product; this page says so and sends nobody anywhere else.
+  retired. Native is the product; this page says so and links the App Store and Google Play.
 
   Hand-written, with one inline style and one inline script and nothing loaded from
   another host: no Supabase client, no fonts, no third-party anything. build.mjs keeps
@@ -58,9 +58,7 @@
   h1 { margin: 0 0 12px; text-wrap: balance; font-size: clamp(25px, 7.4vw, 31px); line-height: 1.12; letter-spacing: -.022em;
     font-weight: 800; }
   .lead { margin: 0 auto 20px; max-width: 34ch; color: var(--ink-2); font-size: 16px; }
-  .soon { display: inline-block; margin: 0 0 30px; padding: 9px 16px; border-radius: 999px;
-    background: var(--ember-soft); color: var(--ember-ink); font-size: 14px; font-weight: 650; line-height: 1.35;
-    text-wrap: balance; }
+  .get { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 30px; }
   .card { margin: 0 0 12px; padding: 18px 18px 17px; border: 1px solid var(--line); border-radius: 18px;
     background: var(--card); box-shadow: var(--sh-sm); }
   .card h2 { margin: 0 0 4px; font-size: 16.5px; line-height: 1.3; letter-spacing: -.012em; }
@@ -69,8 +67,8 @@
   .card.say { border-color: color-mix(in srgb, var(--ember-ink) 32%, transparent); }
   .card p + p { margin-top: 10px; }
   .card a { color: var(--ember-ink); font-weight: 600; }
-  .card a.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
-    background: var(--ember-ink); color: var(--card); text-decoration: none; }
+  .hero a.btn, .card a.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
+    background: var(--ember-ink); color: var(--card); font-weight: 600; text-decoration: none; }
   nav { display: flex; flex-wrap: wrap; justify-content: center; margin: 22px 0 4px; }
   nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--ember-ink);
     font-size: 14.5px; font-weight: 600; text-decoration: none; border-radius: 10px; }
@@ -95,7 +93,10 @@
     <h1>PocketGym is an iPhone and Android app now.</h1>
     <p class="lead">Save a workout video from TikTok, Instagram or YouTube, and PocketGym turns it into a
       workout you can follow, set by set.</p>
-    <p class="soon">Coming soon to the App&nbsp;Store and Google&nbsp;Play</p>
+    <div class="get" id="listing">
+      <a class="btn" href="https://apps.apple.com/app/id6814013016" rel="noopener">Get it on the App&nbsp;Store</a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=app.spotter.dev" rel="noopener">Get it on Google&nbsp;Play</a>
+    </div>
   </div>
   <section class="card say" id="linknote" hidden aria-live="polite">
     <h2 id="linkhead"></h2>
@@ -185,6 +186,8 @@
     document.getElementById("codeplay").href =
       "https://play.google.com/redeem?code=" + encodeURIComponent(creator);
     document.getElementById("codenote").hidden = false;
+    // The plain listings would drop the code, so only the redeem links are offered (#796).
+    document.getElementById("listing").hidden = true;
   }
   // An access or refresh token has no business staying in the address bar, the
   // history or a bookmark. The creator code stays: it is meant to be shared.
